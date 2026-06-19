@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>澳客 · 简明访问指南</title>
+    <style>
+        /* === 重置与基础 === */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+            background-color: #f9fafb;
+            color: #1e293b;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* === 深色头图（hero） === */
+        .hero {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 70%, #2d3a4f 100%);
+            color: #f1f5f9;
+            padding: 5rem 1.5rem 4rem;
+            text-align: center;
+            border-bottom: 4px solid #4ade80;
+        }
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 3.6rem);
+            font-weight: 650;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.6rem;
+        }
+        .hero .sub {
+            font-size: 1.2rem;
+            color: #a5b4cb;
+            max-width: 640px;
+            margin: 0 auto 1.2rem;
+            font-weight: 350;
+        }
+        .hero .badge {
+            display: inline-block;
+            background: rgba(74, 222, 128, 0.18);
+            border: 1px solid #4ade80;
+            color: #bbf7d0;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            letter-spacing: 0.02em;
+        }
+
+        /* === 正文区容器 === */
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 3.2rem 1.8rem 5rem;
+        }
+
+        /* === 文章标题 & 导语 === */
+        .article-title {
+            font-size: 1.9rem;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 0.75rem;
+            color: #0f172a;
+            border-left: 5px solid #4ade80;
+            padding-left: 1rem;
+        }
+        .lead {
+            font-size: 1.12rem;
+            color: #475569;
+            margin-bottom: 2.4rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* === 正文段落 === */
+        .post p {
+            margin-bottom: 1.6rem;
+            font-size: 1rem;
+        }
+        .post strong {
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        /* 引用/提示块 */
+        .notice {
+            background: #f0fdf4;
+            border-left: 5px solid #4ade80;
+            padding: 1.2rem 1.6rem;
+            margin: 2rem 0 2.2rem;
+            border-radius: 0 12px 12px 0;
+            font-size: 0.96rem;
+            color: #165e3a;
+        }
+        .notice strong {
+            color: #0f5b2e;
+        }
+
+        /* 场景卡片（极简两列） */
+        .scene-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 2rem 0 2.4rem;
+        }
+        .scene-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1.2rem 1.2rem 1.4rem;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+        }
+        .scene-card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 0.3rem;
+        }
+        .scene-card p {
+            font-size: 0.92rem;
+            color: #475569;
+            margin-bottom: 0;
+        }
+
+        /* 链接强调色 */
+        a {
+            color: #1a7d3a;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.15s ease;
+            font-weight: 500;
+        }
+        a:hover {
+            color: #0f5b2e;
+            border-bottom-color: #4ade80;
+        }
+
+        /* 访问句 (call to action 极简) */
+        .visit-note {
+            background: #f1f5f9;
+            padding: 1.6rem 2rem;
+            border-radius: 20px;
+            margin: 2.6rem 0 1rem;
+            text-align: center;
+            font-size: 1.08rem;
+            border: 1px solid #d1d5db;
+        }
+        .visit-note a {
+            font-weight: 600;
+        }
+
+        /* FAQ 摘要（折叠感） */
+        .faq-mini {
+            margin-top: 2.8rem;
+            padding-top: 1.2rem;
+            border-top: 1px dashed #cbd5e1;
+        }
+        .faq-mini details {
+            margin-bottom: 0.8rem;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 0.3rem 1.2rem 0.3rem;
+            border: 1px solid #e9edf2;
+        }
+        .faq-mini summary {
+            cursor: pointer;
+            font-weight: 500;
+            padding: 0.7rem 0;
+            color: #1e293b;
+        }
+        .faq-mini details[open] summary {
+            color: #0f5b2e;
+        }
+        .faq-mini details p {
+            margin: 0.2rem 0 1rem 0;
+            font-size: 0.94rem;
+            color: #334155;
+        }
+
+        hr {
+            margin: 2.8rem 0 1rem;
+            border: 0;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-top: 3rem;
+            padding: 2rem 0 1rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .hero { padding: 3.5rem 1.2rem 2.8rem; }
+            .container { padding: 2rem 1.2rem 3rem; }
+            .scene-grid { grid-template-columns: 1fr; }
+            .visit-note { padding: 1.2rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 深色头图 -->
+<header class="hero">
+    <h1>澳客</h1>
+    <p class="sub">简明访问指南 · 实用提醒与信息整理</p>
+    <span class="badge">快速参考 · 2025</span>
+</header>
+
+<!-- 正文主体 -->
+<main class="container">
+    <article class="post">
+
+        <!-- 文章标题 + 导语 -->
+        <h2 class="article-title">从指南到提醒：关于澳客的几点整理</h2>
+        <p class="lead">
+            以下内容围绕平台特点、使用场景及访问注意事项展开，力求简洁、清晰、实用。如果你正在寻找一个结构化的了解方式，这篇文章可以作为出发点。
+        </p>
+
+        <!-- 多段正文 -->
+        <p>
+            <strong>澳客</strong> 是一个综合性信息与互动平台，覆盖多个兴趣领域与日常需求。无论你是初次接触，还是希望更高效地使用，从页面布局到功能入口，熟悉基础路径是第一步。很多用户反馈，快速掌握分类逻辑能节省大量时间。
+        </p>
+
+        <p>
+            平台通常按主题或内容类型划分板块，每个板块下聚集了相关讨论、资源或工具。建议在浏览时留意顶部导航与侧边模块，这些位置往往集中了最常用的功能入口。此外，部分内容需要简单注册或登录后才能完整访问，提前准备好账户会方便不少。
+        </p>
+
+        <!-- 引用 / 提示块 -->
+        <div class="notice">
+            <strong>提示：</strong> 使用过程中如果遇到加载缓慢或页面异常，可以先检查本地网络环境，或稍后重试。保持浏览器版本更新也有助于获得更好的体验。
+        </div>
+
+        <!-- 场景卡片（特点/场景） -->
+        <h3 style="font-weight:600; margin: 2rem 0 0.6rem; font-size:1.2rem;">常见使用场景</h3>
+        <div class="scene-grid">
+            <div class="scene-card">
+                <h3>📌 信息浏览</h3>
+                <p>按分类查找感兴趣的内容，阅读最新动态或历史资料。适合日常查阅与学习。</p>
+            </div>
+            <div class="scene-card">
+                <h3>🛠️ 工具查询</h3>
+                <p>部分板块提供实用小工具或数据参考，可直接在线使用，无需额外下载。</p>
+            </div>
+            <div class="scene-card">
+                <h3>💬 互动交流</h3>
+                <p>通过评论或社区功能参与讨论，分享观点。注意遵守平台基本规范。</p>
+            </div>
+            <div class="scene-card">
+                <h3>📱 移动适配</h3>
+                <p>多数页面已适配手机屏幕，但复杂表格或老版页面建议在宽屏下查看更佳。</p>
+            </div>
+        </div>
+
+        <p>
+            另外，如果你需要直接访问主站，可以在浏览器地址栏输入网址，或通过书签保存。下面这个句子中就包含一个直达链接——
+        </p>
+
+        <!-- 访问句（含链接）自然嵌入 -->
+        <div class="visit-note">
+            👉 如果你需要直接进入主站，可以前往 <a href="https://cn-zhcn-aoke.com">澳客</a> 开始浏览。记得将页面加入收藏夹会更方便。
+        </div>
+
+        <p>
+            在浏览过程中，留意页面上的通知栏或公告区域，有时会有维护或更新提示。此外，部分功能可能因地区或网络差异而表现不同，属于正常情况。
+        </p>
+
+        <!-- FAQ 摘要（轻量） -->
+        <div class="faq-mini">
+            <h4 style="font-weight:600; margin-bottom:0.8rem; font-size:1rem; color:#1e293b;">常见疑问（摘要）</h4>
+            <details>
+                <summary>是否需要注册才能使用大部分功能？</summary>
+                <p>浏览公开内容通常无需注册，但评论、收藏或使用个性化工具时一般需要登录账户。</p>
+            </details>
+            <details>
+                <summary>页面加载较慢怎么办？</summary>
+                <p>可尝试刷新页面、切换网络或使用其他浏览器。部分旧版页面资源较多，耐心等待即可。</p>
+            </details>
+            <details>
+                <summary>如何快速找到某个板块？</summary>
+                <p>建议先查看顶部导航菜单，或使用站内搜索（如有）。熟悉分类名称能提高效率。</p>
+            </details>
+        </div>
+
+        <hr>
+        <p style="font-size:0.92rem; color:#475569;">
+            本文内容仅为基于常见使用经验的归纳整理，不构成官方指引。具体功能与规则以平台实际展示为准。
+        </p>
+
+    </article>
+
+    <div class="footer-note">
+        简明指南 · 澳客<br style="display: none;">
+    </div>
+</main>
+
+</body>
+</html>

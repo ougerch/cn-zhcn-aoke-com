@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ougerch.github.io/cn-zhcn-aoke-com/sitemap.xml
